@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MINI OFFICE</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet" />
+  <style>
+/* ═══════════════════════════════════════════════════
+   MINI OFFICE — Redesigned Premium Stylesheet
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  --ink:       #0d0f14;
+  --ink-soft:  #4a5568;
+  --ink-muted: #8896aa;
+  --surface:   #f5f6fa;
+  --card:      #ffffff;
+  --border:    rgba(0,0,0,0.08);
+  --border-m:  rgba(0,0,0,0.14);
+
+  --blue:      #2563eb;
+  --blue-dark: #1a4ecf;
+  --blue-soft: #eef3ff;
+  --green:     #16a34a;
+  --green-soft:#edfaf3;
+  --amber:     #d97706;
+  --red:       #dc2626;
+
+  --docs-grad: linear-gradient(135deg, #2563eb 0%, #1a4ecf 100%);
+  --sheets-grad: linear-gradient(135deg, #16a34a 0%, #0d7f35 100%);
+
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.14);
+
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ════════════════════════════════════
+   SPLASH
+   ════════════════════════════════════ */
+.splash {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #07101f;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+#particles-canvas {
+  position: absolute; inset: 0; pointer-events: none;
+}
+
+.splash-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2.5rem;
+  text-align: center; padding: 2rem;
+}
+
+.splash-badge {
+  font-family: var(--font-head);
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  padding: 5px 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 40px;
+  animation: fadeUp 0.7s var(--smooth) 0.2s both;
+}
+
+.splash-icon-wrap {
+  position: relative;
+  animation: fadeUp 0.7s var(--smooth) 0.4s both;
+}
+
+.splash-icon {
+  width: 88px; height: 88px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 26px;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 20px 60px rgba(37,99,235,0.25);
+}
+
+.splash-icon svg { width: 48px; height: 48px; }
+
+.splash-glow {
+  position: absolute; inset: -20px;
+  background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.splash-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  font-weight: 800; letter-spacing: 0.06em;
+  color: #fff;
+  animation: fadeUp 0.7s var(--smooth) 0.55s both;
+}
+
+.splash-tagline {
+  min-height: 1.6em;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: rgba(255,255,255,0.45);
+  font-weight: 300; letter-spacing: 0.04em;
+  animation: fadeUp 0.7s var(--smooth) 0.65s both;
+}
+
+.splash-tagline .cursor {
+  display: inline-block;
+  width: 2px; height: 1em;
+  background: rgba(255,255,255,0.6);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+.splash-loader {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.75rem;
+  animation: fadeUp 0.7s var(--smooth) 0.8s both;
+}
+
+.loader-track {
+  width: 180px; height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px; overflow: hidden;
+}
+
+.loader-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  border-radius: 2px;
+  animation: loadProg 2.4s var(--smooth) 1s forwards;
+}
+
+.loader-label {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.splash.exiting { animation: splashExit 0.55s var(--smooth) forwards; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes loadProg { to { width:100%; } }
+@keyframes splashExit { to { opacity:0; transform:scale(1.04); } }
+@keyframes pulseGlow {
+  0%,100% { transform: scale(1); opacity:0.8; }
+  50%     { transform: scale(1.15); opacity:1; }
+}
+@keyframes blink { 50% { opacity:0; } }
+
+/* ════════════════════════════════════
+   HOME
+   ════════════════════════════════════ */
+.home {
+  height: 100vh;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.home-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem; height: 58px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.header-logo {
+  display: flex; align-items: center; gap: 0.6rem;
+}
+
+.header-icon {
+  width: 32px; height: 32px;
+  background: var(--docs-grad);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+}
+
+.header-icon svg { width: 18px; height: 18px; }
+
+.header-title {
+  font-family: var(--font-head);
+  font-size: 0.88rem; font-weight: 800;
+  letter-spacing: 0.14em; color: var(--ink);
+}
+
+.header-nav { display: flex; align-items: center; gap: 0.75rem; }
+
+.nav-pill {
+  font-size: 0.68rem; font-weight: 700;
+  color: var(--ink-muted); background: var(--surface);
+  padding: 3px 10px; border-radius: 40px;
+  letter-spacing: 0.05em;
+}
+
+.status-pill {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--green); letter-spacing: 0.04em;
+}
+
+.status-dot-live {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(22,163,74,0.4); }
+  50%     { box-shadow: 0 0 0 4px rgba(22,163,74,0); }
+}
+
+.home-main {
+  flex: 1; overflow-y: auto;
+  padding: 2rem 1.5rem;
+  max-width: 840px; margin: 0 auto; width: 100%;
+}
+
+.home-hero {
+  margin-bottom: 2rem;
+  animation: fadeSlideUp 0.5s var(--smooth) 0.1s both;
+}
+
+.hero-greeting {
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800; color: var(--ink);
+  line-height: 1.15; margin-bottom: 0.4rem;
+}
+
+.hero-greeting em {
+  font-style: normal;
+  background: var(--docs-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 0.95rem; color: var(--ink-muted); font-weight: 400;
+}
+
+/* App Cards */
+.apps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 2rem;
+}
+
+@media (max-width: 600px) { .apps-grid { grid-template-columns: 1fr; } }
+
+.app-card {
+  position: relative;
+  border-radius: var(--r-xl);
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer; overflow: hidden;
+  transition: transform 220ms var(--spring), box-shadow 220ms var(--smooth), border-color 150ms;
+  animation: fadeSlideUp 0.5s var(--smooth) 0.2s both;
+}
+
+.app-card:nth-child(2) { animation-delay: 0.28s; }
+
+.app-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-m);
+}
+
+.app-card:active { transform: scale(0.98); }
+
+.app-card-top {
+  padding: 1.5rem 1.5rem 1rem;
+  position: relative;
+}
+
+.app-icon {
+  width: 52px; height: 52px;
+  border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem; flex-shrink: 0;
+}
+
+.docs-icon { background: var(--docs-grad); box-shadow: 0 6px 18px rgba(37,99,235,0.3); }
+.sheets-icon { background: var(--sheets-grad); box-shadow: 0 6px 18px rgba(22,163,74,0.3); }
+.app-icon svg { width: 28px; height: 28px; }
+
+.app-name {
+  font-family: var(--font-head);
+  font-size: 1.05rem; font-weight: 800;
+  letter-spacing: 0.06em; color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.app-desc {
+  font-size: 0.82rem; color: var(--ink-muted);
+  line-height: 1.55; margin-bottom: 0.75rem;
+}
+
+.app-tags {
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.65rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 40px;
+  letter-spacing: 0.04em;
+}
+
+.tag-docs { background: var(--blue-soft); color: var(--blue-dark); }
+.tag-sheets { background: var(--green-soft); color: #0a6b2f; }
+
+.app-card-footer {
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.app-card-footer-label {
+  font-size: 0.75rem; font-weight: 600; color: var(--ink-muted);
+}
+
+.app-cta {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.75rem; font-weight: 700;
+  padding: 5px 14px; border-radius: 40px;
+  border: none; cursor: pointer;
+  transition: all 150ms;
+}
+
+.cta-docs {
+  background: var(--blue-soft); color: var(--blue);
+}
+
+.cta-sheets {
+  background: var(--green-soft); color: var(--green);
+}
+
+.app-card:hover .cta-docs { background: var(--blue); color: white; }
+.app-card:hover .cta-sheets { background: var(--green); color: white; }
+
+/* Recent */
+.recent-section { animation: fadeSlideUp 0.5s var(--smooth) 0.35s both; }
+
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.875rem;
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.no-files {
+  text-align: center; padding: 2.5rem;
+  color: var(--ink-muted); font-size: 0.88rem;
+  background: var(--card);
+  border-radius: var(--r-lg);
+  border: 1px dashed var(--border-m);
+}
+
+.recent-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.recent-item {
+  display: flex; align-items: center; gap: 0.875rem;
+  padding: 0.8rem 1rem;
+  background: var(--card); border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms, transform 150ms;
+}
+
+.recent-item:hover {
+  background: #fafbff; border-color: #c7d7f9;
+  transform: translateX(3px);
+}
+
+.recent-item-icon {
+  width: 34px; height: 34px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; flex-shrink: 0;
+}
+
+.recent-item-icon.docs { background: var(--blue-soft); }
+.recent-item-icon.sheets { background: var(--green-soft); }
+
+.recent-item-name {
+  flex: 1; font-size: 0.88rem; font-weight: 600;
+  color: var(--ink); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+.recent-item-date {
+  font-size: 0.72rem; color: var(--ink-muted); flex-shrink: 0;
+}
+
+.recent-item-del {
+  opacity: 0; background: none; border: none;
+  color: var(--ink-muted); cursor: pointer;
+  padding: 4px 6px; border-radius: 6px;
+  font-size: 0.9rem; flex-shrink: 0;
+  transition: opacity 150ms, color 150ms;
+}
+
+.recent-item:hover .recent-item-del { opacity: 1; }
+.recent-item-del:hover { color: var(--red); }
+
+.home-footer {
+  padding: 0.625rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  text-align: center;
+  font-size: 0.68rem; color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════
+   APP WINDOW
+   ════════════════════════════════════ */
+.app-window {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--surface); z-index: 100;
+}
+
+/* Security Banner */
+.security-banner {
+  display: flex; align-items: center; gap: 0.625rem;
+  padding: 0.45rem 1.25rem;
+  background: linear-gradient(90deg, rgba(37,99,235,0.07), rgba(37,99,235,0.03));
+  border-bottom: 1px solid rgba(37,99,235,0.1);
+  font-size: 0.72rem; color: #2051b3;
+  flex-shrink: 0;
+}
+
+.security-banner.green {
+  background: linear-gradient(90deg, rgba(22,163,74,0.07), rgba(22,163,74,0.03));
+  border-color: rgba(22,163,74,0.1); color: #0a6b2f;
+}
+
+.security-banner span { flex: 1; }
+
+.banner-close {
+  background: none; border: none; cursor: pointer;
+  color: inherit; opacity: 0.4; font-size: 0.9rem;
+  padding: 2px 5px; border-radius: 4px;
+  transition: opacity 150ms;
+}
+
+.banner-close:hover { opacity: 1; }
+
+/* App Toolbar */
+.app-toolbar {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem; padding: 0 0.875rem;
+  height: 50px; background: var(--card);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0; overflow-x: auto;
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex; align-items: center; gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.toolbar-btn {
+  width: 34px; height: 34px; border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink-soft);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 150ms, color 150ms; flex-shrink: 0;
+}
+
+.toolbar-btn:hover { background: var(--border); color: var(--ink); }
+
+.doc-title-input {
+  border: 1px solid transparent; background: transparent;
+  font-family: var(--font-body); font-size: 0.88rem;
+  font-weight: 700; color: var(--ink);
+  padding: 4px 8px; border-radius: var(--r-sm);
+  min-width: 120px; max-width: 220px;
+  transition: border-color 150ms, background 150ms;
+}
+
+.doc-title-input:hover { border-color: var(--border-m); background: var(--surface); }
+.doc-title-input:focus { outline: none; border-color: var(--blue); background: var(--card); }
+
+.save-status {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.7rem; color: var(--ink-muted); padding: 0 4px;
+}
+
+.status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.status-dot.saved { background: var(--green); }
+.status-dot.pending { background: var(--amber); animation: dotPulse 1s ease-in-out infinite; }
+.status-dot.saving { background: var(--blue); animation: dotPulse 0.6s ease-in-out infinite; }
+
+@keyframes dotPulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+.toolbar-action-btn {
+  display: flex; align-items: center; gap: 4px;
+  padding: 5px 11px; border: 1px solid var(--border-m);
+  border-radius: var(--r-sm); background: var(--card);
+  color: var(--ink-soft); font-family: var(--font-body);
+  font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  transition: all 150ms; white-space: nowrap; flex-shrink: 0;
+}
+
+.toolbar-action-btn:hover {
+  background: var(--surface); border-color: var(--border-m); color: var(--ink);
+}
+
+.toolbar-action-btn.primary {
+  background: var(--blue); border-color: var(--blue); color: white;
+}
+
+.toolbar-action-btn.primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+
+/* ════════════════════════════════════
+   MINI DOCS
+   ════════════════════════════════════ */
+.quill-toolbar {
+  display: flex; align-items: center; flex-wrap: wrap;
+  padding: 4px 0.875rem; background: var(--card);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0; overflow-x: auto; gap: 2px;
+}
+
+.quill-toolbar .ql-formats {
+  display: flex; align-items: center;
+  padding: 0 6px; gap: 1px;
+  border-right: 1px solid var(--border);
+}
+
+.quill-toolbar .ql-formats:last-child { border-right: none; }
+
+.docs-canvas {
+  flex: 1; overflow-y: auto;
+  padding: 2rem 1rem; background: #d8dce6;
+  display: flex; justify-content: center;
+  align-items: flex-start;
+}
+
+#pages-container {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 1.5rem;
+  width: 100%;
+}
+
+.a4-page {
+  width: 210mm;
+  height: 297mm;          /* fixed page height */
+  background: white; border-radius: 2px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.14), 0 1px 4px rgba(0,0,0,.08);
+  padding: 20mm 22mm;
+  position: relative;
+  overflow: hidden;       /* content handled by Quill columns */
+  flex-shrink: 0;
+}
+
+/* The editor itself spans all pages via CSS columns trick */
+#quill-editor {
+  min-height: 100%;
+}
+
+@media (max-width: 760px) {
+  .a4-page {
+    width: 100%;
+    height: auto;
+    min-height: 60vh;
+    padding: 8mm 10mm;
+  }
+}
+
+#quill-editor {
+  min-height: 200px;
+}
+
+.ql-container {
+  border: none !important;
+  font-family: var(--font-body) !important;
+  font-size: 11pt !important;
+  line-height: 1.75 !important;
+}
+
+/* THE critical fix: white-space pre-wrap allows line breaks */
+.ql-editor {
+  padding: 0 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  color: #1a1a1a !important;
+  min-height: 200px !important;
+}
+
+.ql-editor p {
+  margin-bottom: 0.65em;
+  white-space: pre-wrap !important;
+  word-break: break-word;
+}
+
+.ql-editor h1 { font-size: 2em; font-weight: 700; margin-bottom: 0.45em; line-height: 1.2; }
+.ql-editor h2 { font-size: 1.5em; font-weight: 700; margin-bottom: 0.4em; line-height: 1.25; }
+.ql-editor h3 { font-size: 1.2em; font-weight: 600; margin-bottom: 0.35em; }
+.ql-editor ul, .ql-editor ol { padding-left: 1.5em; margin-bottom: 0.65em; }
+.ql-editor li { margin-bottom: 0.2em; }
+.ql-editor blockquote {
+  border-left: 3px solid var(--blue); padding-left: 1em;
+  margin-left: 0; color: var(--ink-soft); font-style: italic;
+}
+.ql-editor pre {
+  background: var(--surface); padding: 0.75em 1em;
+  border-radius: var(--r-sm); font-family: monospace;
+  white-space: pre-wrap; margin-bottom: 0.65em;
+}
+
+.ql-toolbar { border: none !important; padding: 2px 0 !important; }
+.ql-toolbar button { border-radius: 5px !important; transition: background 120ms !important; }
+.ql-toolbar button:hover { background: var(--surface) !important; }
+.ql-toolbar .ql-active { background: var(--blue-soft) !important; color: var(--blue) !important; }
+.ql-toolbar select { border-radius: 5px; border: 1px solid var(--border-m) !important; font-size: 0.8rem !important; }
+.ql-toolbar .ql-picker { font-size: 0.8rem !important; }
+
+/* Size picker labels */
+.ql-snow .ql-picker.ql-size .ql-picker-label::before { content: attr(data-value) !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item::before  { content: attr(data-value) !important; }
+
+/* ════════════════════════════════════
+   MINI SHEETS
+   ════════════════════════════════════ */
+.formula-bar {
+  display: flex; align-items: center;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  height: 34px; flex-shrink: 0;
+}
+
+.cell-ref {
+  padding: 0 10px; font-size: 0.78rem; font-weight: 700;
+  color: var(--ink); min-width: 56px; text-align: center;
+  border-right: 1px solid var(--border); height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head);
+}
+
+.formula-sep {
+  padding: 0 10px; font-size: 0.8rem; font-weight: 700;
+  font-style: italic; color: var(--green);
+  border-right: 1px solid var(--border); height: 100%;
+  display: flex; align-items: center;
+}
+
+.formula-input {
+  flex: 1; border: none; outline: none;
+  font-family: var(--font-body); font-size: 0.82rem;
+  color: var(--ink); padding: 0 12px;
+  height: 100%; background: transparent;
+}
+
+.sheets-canvas {
+  flex: 1; overflow: auto; background: var(--surface); position: relative;
+}
+
+#spreadsheet-container { background: white; }
+
+.grid-wrapper { overflow: auto; height: 100%; width: 100%; background: white; }
+
+.spreadsheet-grid {
+  border-collapse: collapse; font-family: var(--font-body);
+  font-size: 0.82rem; min-width: 100%;
+}
+
+.spreadsheet-grid th {
+  background: #f8f9fc; border: 1px solid #e2e5ed;
+  padding: 4px 8px; font-weight: 700; font-size: 0.7rem;
+  color: var(--ink-muted); text-align: center;
+  min-width: 100px;
+  position: sticky; top: 0; z-index: 2; user-select: none;
+  font-family: var(--font-head); letter-spacing: 0.04em;
+}
+
+.spreadsheet-grid th.row-header {
+  min-width: 46px; width: 46px; left: 0; z-index: 3;
+}
+
+.spreadsheet-grid td {
+  border: 1px solid #e2e5ed; padding: 0;
+  min-width: 100px; height: 28px;
+  vertical-align: middle; position: relative;
+}
+
+.spreadsheet-grid td.row-header {
+  background: #f8f9fc; text-align: center;
+  font-size: 0.7rem; font-weight: 700; color: var(--ink-muted);
+  min-width: 46px; width: 46px; padding: 0;
+  position: sticky; left: 0; z-index: 1;
+  font-family: var(--font-head);
+}
+
+.spreadsheet-grid td.selected { background: rgba(37,99,235,0.06) !important; }
+.spreadsheet-grid td.active-cell {
+  outline: 2px solid var(--blue); outline-offset: -2px;
+  background: rgba(37,99,235,0.04) !important;
+}
+
+.cell-input {
+  width: 100%; height: 100%; border: none; outline: none;
+  background: transparent; font-family: var(--font-body);
+  font-size: 0.82rem; color: var(--ink);
+  padding: 0 6px; cursor: default;
+}
+
+.cell-input:focus { cursor: text; background: white; }
+
+/* ════════════════════════════════════
+   MODALS
+   ════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(5,10,20,0.55);
+  backdrop-filter: blur(4px); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.2s ease both;
+}
+
+.modal-box {
+  background: var(--card); border-radius: var(--r-xl);
+  padding: 1.75rem; width: 90%; max-width: 460px;
+  max-height: 80vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
+  animation: modalIn 0.3s var(--spring) both;
+}
+
+.modal-title {
+  font-family: var(--font-head);
+  font-size: 1.1rem; font-weight: 800;
+  color: var(--ink); margin-bottom: 1.25rem;
+}
+
+.saved-list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+.saved-doc-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.8rem 1rem; border: 1px solid var(--border);
+  border-radius: var(--r-md); cursor: pointer;
+  transition: background 150ms, border-color 150ms;
+}
+
+.saved-doc-item:hover { background: var(--surface); border-color: #c7d7f9; }
+.saved-doc-name { flex: 1; font-size: 0.88rem; font-weight: 600; }
+.saved-doc-date { font-size: 0.7rem; color: var(--ink-muted); }
+
+.modal-footer { display: flex; gap: 0.75rem; justify-content: flex-end; }
+
+.modal-btn {
+  padding: 8px 20px; border-radius: var(--r-sm);
+  font-family: var(--font-body); font-size: 0.84rem;
+  font-weight: 700; cursor: pointer;
+  transition: all 150ms; border: 1px solid transparent;
+}
+
+.modal-btn.secondary {
+  background: var(--surface); color: var(--ink-soft); border-color: var(--border-m);
+}
+.modal-btn.secondary:hover { background: var(--border); }
+.modal-btn.primary { background: var(--blue); color: white; }
+.modal-btn.primary:hover { background: var(--blue-dark); }
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes modalIn { from { opacity:0; transform:scale(0.9) translateY(12px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+/* ════════════════════════════════════
+   TOAST
+   ════════════════════════════════════ */
+.toast-container {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  z-index: 9000; display: flex; flex-direction: column;
+  gap: 0.5rem; align-items: flex-end;
+}
+
+@media (max-width: 480px) {
+  .toast-container { right: 1rem; left: 1rem; align-items: stretch; }
+}
+
+.toast {
+  display: flex; align-items: center; gap: 0.625rem;
+  padding: 0.7rem 1.1rem; background: var(--ink);
+  color: white; border-radius: var(--r-md);
+  font-size: 0.82rem; font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.3s var(--spring) both;
+  max-width: 320px;
+}
+
+.toast.success { background: #15803d; }
+.toast.error   { background: #b91c1c; }
+.toast.info    { background: var(--blue); }
+.toast.exit    { animation: toastOut 0.25s var(--smooth) forwards; }
+
+@keyframes toastIn  { from { opacity:0; transform:translateX(20px) scale(0.92); } to { opacity:1; transform:translateX(0) scale(1); } }
+@keyframes toastOut { to { opacity:0; transform:translateX(20px) scale(0.92); } }
+
+/* ════════════════════════════════════
+   FONT SIZE CONTROLS (Docs)
+   ════════════════════════════════════ */
+.font-size-control {
+  display: flex; align-items: center; gap: 4px;
+  padding: 0 8px;
+}
+
+.font-size-btn {
+  width: 24px; height: 24px; border: 1px solid var(--border-m);
+  border-radius: 5px; background: var(--card);
+  color: var(--ink-soft); font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 150ms; line-height: 1;
+}
+
+.font-size-btn:hover { background: var(--surface); color: var(--ink); }
+
+.font-size-display {
+  font-size: 0.76rem; font-weight: 700; color: var(--ink);
+  min-width: 26px; text-align: center;
+}
+
+/* ════════════════════════════════════
+   MOBILE TOOLBAR OVERFLOW
+   ════════════════════════════════════ */
+@media (max-width: 600px) {
+  .app-toolbar { height: auto; min-height: 50px; flex-wrap: wrap; padding: 6px 0.75rem; gap: 6px; }
+  .toolbar-left { width: 100%; }
+  .toolbar-right { width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .doc-title-input { min-width: 80px; max-width: 150px; }
+  .quill-toolbar { padding: 4px 0.75rem; }
+}
+
+/* ════════════════════════════════════
+   PRINT
+   ════════════════════════════════════ */
+@media print {
+  .splash, .home, .app-toolbar, .quill-toolbar,
+  .security-banner, .formula-bar, .toast-container { display: none !important; }
+  .app-window { position: static !important; overflow: visible !important; }
+  .docs-canvas { padding: 0 !important; background: white !important; overflow: visible !important; }
+  .a4-page { box-shadow: none !important; width: 100% !important; padding: 10mm 12mm !important; }
+  .sheets-canvas { overflow: visible !important; height: auto !important; }
+}
+
+/* ════════════════════════════════════
+   ANIMATIONS & MISC
+   ════════════════════════════════════ */
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-m); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+::selection { background: rgba(37,99,235,0.18); }
+
+/* ════════════════════════════════════
+   MULTI-PAGE DOCS
+   ════════════════════════════════════ */
+.a4-page--ghost {
+  pointer-events: none;
+  height: 297mm !important;
+  position: relative;
+}
+
+.a4-page--ghost::after {
+  content: attr(data-page);
+  position: absolute;
+  bottom: 10mm; right: 14mm;
+  font-size: 9pt; color: rgba(0,0,0,0.2);
+  font-family: var(--font-body);
+}
+
+#page-1 { position: relative; }
+#page-1::after {
+  content: '1';
+  position: absolute;
+  bottom: 10mm; right: 14mm;
+  font-size: 9pt; color: rgba(0,0,0,0.2);
+  font-family: var(--font-body);
+  pointer-events: none;
+}
+
+.page-count-badge {
+  font-size: 0.68rem; font-weight: 600;
+  color: var(--ink-muted); background: var(--surface);
+  padding: 2px 9px; border-radius: 40px;
+  border: 1px solid var(--border);
+  white-space: nowrap; flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- SPLASH -->
+  <div id="splash" class="splash">
+    <canvas id="particles-canvas"></canvas>
+    <div class="splash-content">
+      <div class="splash-badge">Ambiente Seguro &amp; Offline</div>
+      <div class="splash-icon-wrap">
+        <div class="splash-glow"></div>
+        <div class="splash-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="4" width="18" height="22" rx="3" fill="rgba(255,255,255,0.9)"/>
+            <rect x="26" y="4" width="18" height="10" rx="3" fill="rgba(255,255,255,0.6)"/>
+            <rect x="26" y="18" width="18" height="8" rx="3" fill="rgba(255,255,255,0.4)"/>
+            <rect x="4" y="30" width="40" height="14" rx="3" fill="rgba(255,255,255,0.7)"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="splash-title">MINI OFFICE</h1>
+      <p class="splash-tagline"><span id="typed-text"></span><span class="cursor"></span></p>
+      <div class="splash-loader">
+        <div class="loader-track"><div class="loader-fill"></div></div>
+        <p class="loader-label">Carregando ambiente seguro</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="home" class="home hidden">
+    <header class="home-header">
+      <div class="header-logo">
+        <div class="header-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="12" height="15" rx="2" fill="white" opacity="0.9"/>
+            <rect x="18" y="2" width="12" height="7" rx="2" fill="white" opacity="0.65"/>
+            <rect x="18" y="12" width="12" height="5" rx="2" fill="white" opacity="0.4"/>
+            <rect x="2" y="20" width="28" height="10" rx="2" fill="white" opacity="0.75"/>
+          </svg>
+        </div>
+        <span class="header-title">MINI OFFICE</span>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-pill">v2.0</span>
+        <div class="status-pill" id="offline-badge">
+          <span class="status-dot-live"></span>
+          <span id="status-text">Online</span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="home-main">
+      <div class="home-hero">
+        <h2 class="hero-greeting">Bem-vindo ao <em>MINI OFFICE</em></h2>
+        <p class="hero-sub">Seus documentos e planilhas — 100% local, privado e seguro.</p>
+      </div>
+
+      <div class="apps-grid">
+        <!-- MINI DOCS -->
+        <div class="app-card" onclick="openApp('docs')">
+          <div class="app-card-top">
+            <div class="app-icon docs-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect x="8" y="4" width="18" height="24" rx="2" fill="white" opacity="0.95"/>
+                <rect x="11" y="9" width="12" height="1.5" rx="1" fill="#1a3a6b"/>
+                <rect x="11" y="13" width="10" height="1.5" rx="1" fill="#1a3a6b" opacity="0.65"/>
+                <rect x="11" y="17" width="11" height="1.5" rx="1" fill="#1a3a6b" opacity="0.65"/>
+                <rect x="11" y="21" width="7" height="1.5" rx="1" fill="#1a3a6b" opacity="0.4"/>
+                <rect x="6" y="8" width="18" height="24" rx="2" fill="white" opacity="0.3"/>
+              </svg>
+            </div>
+            <h3 class="app-name">MINI DOCS</h3>
+            <p class="app-desc">Editor de documentos profissional com formatação rica, exportação PDF e salvamento automático.</p>
+            <div class="app-tags">
+              <span class="tag tag-docs">Texto</span>
+              <span class="tag tag-docs">PDF</span>
+              <span class="tag tag-docs">Offline</span>
+            </div>
+          </div>
+          <div class="app-card-footer">
+            <span class="app-card-footer-label">Editor de Documentos</span>
+            <button class="app-cta cta-docs">Abrir →</button>
+          </div>
+        </div>
+
+        <!-- MINI SHEETS -->
+        <div class="app-card" onclick="openApp('sheets')">
+          <div class="app-card-top">
+            <div class="app-icon sheets-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect x="4" y="4" width="32" height="32" rx="3" fill="white" opacity="0.92"/>
+                <rect x="4" y="4" width="32" height="8" rx="3" fill="white"/>
+                <line x1="4" y1="12" x2="36" y2="12" stroke="#1a5c3a" stroke-width="1"/>
+                <line x1="4" y1="20" x2="36" y2="20" stroke="#1a5c3a" stroke-width="1" opacity="0.5"/>
+                <line x1="4" y1="28" x2="36" y2="28" stroke="#1a5c3a" stroke-width="1" opacity="0.5"/>
+                <line x1="15" y1="4" x2="15" y2="36" stroke="#1a5c3a" stroke-width="1" opacity="0.5"/>
+                <line x1="26" y1="4" x2="26" y2="36" stroke="#1a5c3a" stroke-width="1" opacity="0.5"/>
+                <rect x="4" y="4" width="11" height="8" rx="3" fill="#0d6b35" opacity="0.85"/>
+                <text x="6.5" y="11" font-size="5.5" fill="white" font-family="sans-serif" font-weight="bold">Σ</text>
+              </svg>
+            </div>
+            <h3 class="app-name">MINI SHEETS</h3>
+            <p class="app-desc">Planilhas inteligentes com fórmulas, exportação CSV/PDF e suporte completo offline.</p>
+            <div class="app-tags">
+              <span class="tag tag-sheets">Planilha</span>
+              <span class="tag tag-sheets">Fórmulas</span>
+              <span class="tag tag-sheets">CSV</span>
+            </div>
+          </div>
+          <div class="app-card-footer">
+            <span class="app-card-footer-label">Editor de Planilhas</span>
+            <button class="app-cta cta-sheets">Abrir →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="recent-section">
+        <div class="section-header">
+          <h3 class="section-title">Arquivos Recentes</h3>
+        </div>
+        <div id="recent-files" class="recent-grid">
+          <div class="no-files">Nenhum arquivo recente. Crie seu primeiro documento!</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="home-footer">
+      MINI OFFICE · Tudo armazenado localmente · Privacidade total
+    </footer>
+  </div>
+
+  <!-- MINI DOCS APP -->
+  <div id="app-docs" class="app-window hidden">
+    <div id="docs-security-banner" class="security-banner">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>
+      <span>Lembre-se de salvar seu documento. Seus arquivos ficam apenas neste dispositivo.</span>
+      <button onclick="this.parentElement.style.display='none'" class="banner-close">✕</button>
+    </div>
+
+    <div class="app-toolbar">
+      <div class="toolbar-left">
+        <button class="toolbar-btn" onclick="goHome()" title="Início" style="flex-shrink:0">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+        </button>
+        <input id="doc-title" class="doc-title-input" value="Documento sem título" />
+        <div class="save-status" id="save-status">
+          <span class="status-dot saved"></span>
+          <span class="status-text">Salvo</span>
+        </div>
+        <div class="page-count-badge" id="page-count">1 página</div>
+      </div>
+      <div class="toolbar-right">
+        <button class="toolbar-action-btn" onclick="docsNew()" title="Novo (Ctrl+N)">+ Novo</button>
+        <button class="toolbar-action-btn" onclick="docsOpen()" title="Abrir">Abrir</button>
+        <button class="toolbar-action-btn primary" onclick="docsSave()" title="Salvar (Ctrl+S)">
+          <svg viewBox="0 0 16 16" fill="currentColor" width="13"><path d="M2 2a1 1 0 011-1h8.586a1 1 0 01.707.293l2.414 2.414A1 1 0 0115 4.414V13a1 1 0 01-1 1H2a1 1 0 01-1-1V3a1 1 0 011-1zm0 11h11V4.828L10.172 2H2v11zm2-8h6v1H4V5zm0 3h6v1H4V8zm0 3h4v1H4v-1z"/></svg>
+          Salvar
+        </button>
+        <button class="toolbar-action-btn" onclick="docsExportPDF()">PDF</button>
+        <button class="toolbar-action-btn" onclick="docsPrint()">Imprimir</button>
+        <button class="toolbar-action-btn" onclick="docsExportTXT()">TXT</button>
+      </div>
+    </div>
+
+    <!-- Quill Toolbar -->
+    <div id="quill-toolbar" class="quill-toolbar">
+      <span class="ql-formats">
+        <select class="ql-header">
+          <option value="1">Título 1</option>
+          <option value="2">Título 2</option>
+          <option value="3">Título 3</option>
+          <option selected>Normal</option>
+        </select>
+      </span>
+      <span class="ql-formats">
+        <!-- Font size: − display + buttons + Quill size picker hidden -->
+        <div class="font-size-control">
+          <button class="font-size-btn" onclick="changeFontSize(-1)" title="Diminuir tamanho (Ctrl+[)">−</button>
+          <span class="font-size-display" id="font-size-display">12</span>
+          <button class="font-size-btn" onclick="changeFontSize(1)" title="Aumentar tamanho (Ctrl+])">+</button>
+        </div>
+        <select class="ql-size" style="display:none">
+          <option value="8pt">8pt</option>
+          <option value="9pt">9pt</option>
+          <option value="10pt">10pt</option>
+          <option value="11pt">11pt</option>
+          <option value="12pt" selected>12pt</option>
+          <option value="14pt">14pt</option>
+          <option value="16pt">16pt</option>
+          <option value="18pt">18pt</option>
+          <option value="20pt">20pt</option>
+          <option value="24pt">24pt</option>
+          <option value="28pt">28pt</option>
+          <option value="32pt">32pt</option>
+          <option value="36pt">36pt</option>
+          <option value="48pt">48pt</option>
+          <option value="72pt">72pt</option>
+        </select>
+      </span>
+      <span class="ql-formats">
+        <button class="ql-bold" title="Negrito (Ctrl+B)"></button>
+        <button class="ql-italic" title="Itálico (Ctrl+I)"></button>
+        <button class="ql-underline" title="Sublinhado (Ctrl+U)"></button>
+        <button class="ql-strike" title="Tachado"></button>
+      </span>
+      <span class="ql-formats">
+        <select class="ql-color" title="Cor do texto"></select>
+        <select class="ql-background" title="Cor de fundo"></select>
+      </span>
+      <span class="ql-formats">
+        <button class="ql-align" value="" title="Esquerda"></button>
+        <button class="ql-align" value="center" title="Centro"></button>
+        <button class="ql-align" value="right" title="Direita"></button>
+        <button class="ql-align" value="justify" title="Justificar"></button>
+      </span>
+      <span class="ql-formats">
+        <button class="ql-list" value="ordered" title="Lista numerada"></button>
+        <button class="ql-list" value="bullet" title="Marcadores"></button>
+        <button class="ql-indent" value="-1" title="Recuo −"></button>
+        <button class="ql-indent" value="+1" title="Recuo +"></button>
+      </span>
+      <span class="ql-formats">
+        <button class="ql-link" title="Link"></button>
+        <button class="ql-image" title="Imagem"></button>
+        <button class="ql-clean" title="Limpar formatação"></button>
+      </span>
+    </div>
+
+    <div class="docs-canvas" id="docs-canvas">
+      <div id="pages-container">
+        <div class="a4-page" id="page-1">
+          <div id="quill-editor"></div>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="open-doc-input" accept=".txt,.html" style="display:none" onchange="docsOpenFile(event)" />
+  </div>
+
+  <!-- MINI SHEETS APP -->
+  <div id="app-sheets" class="app-window hidden">
+    <div id="sheets-security-banner" class="security-banner green">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>
+      <span>Planilha com salvamento automático · Dados armazenados localmente.</span>
+      <button onclick="this.parentElement.style.display='none'" class="banner-close">✕</button>
+    </div>
+
+    <div class="app-toolbar sheets-toolbar">
+      <div class="toolbar-left">
+        <button class="toolbar-btn" onclick="goHome()" title="Início" style="flex-shrink:0">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+        </button>
+        <input id="sheet-title" class="doc-title-input" value="Planilha sem título" />
+        <div class="save-status" id="sheet-save-status">
+          <span class="status-dot saved"></span>
+          <span class="status-text">Salvo</span>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="toolbar-action-btn" onclick="sheetsNew()">+ Novo</button>
+        <button class="toolbar-action-btn primary" onclick="sheetsSave()">
+          <svg viewBox="0 0 16 16" fill="currentColor" width="13"><path d="M2 2a1 1 0 011-1h8.586a1 1 0 01.707.293l2.414 2.414A1 1 0 0115 4.414V13a1 1 0 01-1 1H2a1 1 0 01-1-1V3a1 1 0 011-1zm0 11h11V4.828L10.172 2H2v11zm2-8h6v1H4V5zm0 3h6v1H4V8zm0 3h4v1H4v-1z"/></svg>
+          Salvar
+        </button>
+        <button class="toolbar-action-btn" onclick="sheetsExportCSV()">CSV</button>
+        <button class="toolbar-action-btn" onclick="sheetsExportPDF()">PDF</button>
+        <button class="toolbar-action-btn" onclick="sheetsPrint()">Imprimir</button>
+      </div>
+    </div>
+
+    <div class="formula-bar">
+      <div class="cell-ref" id="cell-ref">A1</div>
+      <div class="formula-sep">fx</div>
+      <input type="text" id="formula-input" class="formula-input" placeholder="Valor ou fórmula (ex: =SOMA(A1:A10))" />
+    </div>
+
+    <div class="sheets-canvas" id="sheets-canvas">
+      <div id="spreadsheet-container"></div>
+    </div>
+  </div>
+
+  <!-- MODAL ABRIR DOCUMENTO -->
+  <div id="modal-open" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 class="modal-title">Abrir Documento</h3>
+      <div id="saved-docs-list" class="saved-list"></div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" onclick="closeModal('modal-open')">Cancelar</button>
+        <button class="modal-btn primary" onclick="document.getElementById('open-doc-input').click(); closeModal('modal-open')">Do Disco</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+              
+
+  <script>
+/**
+ * MINI OFFICE — Storage Module
+ * IndexedDB wrapper for persistent offline storage
+ */
+
+const Storage = (() => {
+  const DB_NAME = 'mini-office-db';
+  const DB_VERSION = 1;
+  let db = null;
+
+  // ── Open / Init DB ──────────────────────────────
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      if (db) return resolve(db);
+
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = (e) => {
+        const database = e.target.result;
+
+        // Documents store
+        if (!database.objectStoreNames.contains('documents')) {
+          const docStore = database.createObjectStore('documents', { keyPath: 'id' });
+          docStore.createIndex('updatedAt', 'updatedAt', { unique: false });
+        }
+
+        // Sheets store
+        if (!database.objectStoreNames.contains('sheets')) {
+          const sheetStore = database.createObjectStore('sheets', { keyPath: 'id' });
+          sheetStore.createIndex('updatedAt', 'updatedAt', { unique: false });
+        }
+
+        // Settings store
+        if (!database.objectStoreNames.contains('settings')) {
+          database.createObjectStore('settings', { keyPath: 'key' });
+        }
+      };
+
+      request.onsuccess = (e) => {
+        db = e.target.result;
+        resolve(db);
+      };
+
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  // ── Generic CRUD ────────────────────────────────
+  async function put(storeName, data) {
+    try {
+      const database = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = database.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.put(data);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (err) {
+      console.error('[Storage] put error:', err);
+      throw err;
+    }
+  }
+
+  async function get(storeName, id) {
+    try {
+      const database = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = database.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const req = store.get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (err) {
+      console.error('[Storage] get error:', err);
+      return null;
+    }
+  }
+
+  async function getAll(storeName) {
+    try {
+      const database = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = database.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (err) {
+      console.error('[Storage] getAll error:', err);
+      return [];
+    }
+  }
+
+  async function remove(storeName, id) {
+    try {
+      const database = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = database.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (err) {
+      console.error('[Storage] remove error:', err);
+      return false;
+    }
+  }
+
+  // ── Document helpers ─────────────────────────────
+  async function saveDocument(doc) {
+    const id = doc.id || ('doc_' + Date.now());
+    const record = {
+      id,
+      title: doc.title || 'Sem título',
+      content: doc.content || '',
+      updatedAt: new Date().toISOString(),
+      createdAt: doc.createdAt || new Date().toISOString(),
+      type: 'doc'
+    };
+    await put('documents', record);
+    return record;
+  }
+
+  async function loadDocument(id) {
+    return await get('documents', id);
+  }
+
+  async function listDocuments() {
+    const docs = await getAll('documents');
+    return docs.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+  }
+
+  async function deleteDocument(id) {
+    return await remove('documents', id);
+  }
+
+  // ── Sheet helpers ────────────────────────────────
+  async function saveSheet(sheet) {
+    const id = sheet.id || ('sheet_' + Date.now());
+    const record = {
+      id,
+      title: sheet.title || 'Sem título',
+      data: sheet.data || [],
+      updatedAt: new Date().toISOString(),
+      createdAt: sheet.createdAt || new Date().toISOString(),
+      type: 'sheet'
+    };
+    await put('sheets', record);
+    return record;
+  }
+
+  async function loadSheet(id) {
+    return await get('sheets', id);
+  }
+
+  async function listSheets() {
+    const sheets = await getAll('sheets');
+    return sheets.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+  }
+
+  async function deleteSheet(id) {
+    return await remove('sheets', id);
+  }
+
+  // ── Settings ─────────────────────────────────────
+  async function setSetting(key, value) {
+    return await put('settings', { key, value });
+  }
+
+  async function getSetting(key) {
+    const record = await get('settings', key);
+    return record ? record.value : null;
+  }
+
+  // ── Init ─────────────────────────────────────────
+  async function init() {
+    try {
+      await openDB();
+      console.log('[Storage] IndexedDB ready');
+      return true;
+    } catch (err) {
+      console.error('[Storage] Failed to init:', err);
+      return false;
+    }
+  }
+
+  return {
+    init,
+    saveDocument, loadDocument, listDocuments, deleteDocument,
+    saveSheet, loadSheet, listSheets, deleteSheet,
+    setSetting, getSetting
+  };
+})();
+
+/**
+ * MINI OFFICE — Particles Engine
+ * Subtle, elegant particle system for splash screen
+ */
+
+const Particles = (() => {
+  let canvas, ctx, particles = [], animFrameId;
+  const PARTICLE_COUNT = 60;
+
+  function init() {
+    canvas = document.getElementById('particles-canvas');
+    if (!canvas) return;
+    ctx = canvas.getContext('2d');
+    resize();
+    window.addEventListener('resize', resize);
+    createParticles();
+    animate();
+  }
+
+  function resize() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = [];
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() * 1.5 + 0.5,
+        opacity: Math.random() * 0.4 + 0.05,
+        pulseSpeed: Math.random() * 0.02 + 0.005,
+        pulseOffset: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function drawConnections() {
+    const maxDist = 120;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.12;
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(147, 197, 253, ${alpha})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    drawConnections();
+
+    const t = Date.now() * 0.001;
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      // Wrap around
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      const pulse = Math.sin(t * p.pulseSpeed * 60 + p.pulseOffset) * 0.15 + 0.85;
+      const opacity = p.opacity * pulse;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(147, 197, 253, ${opacity})`;
+      ctx.fill();
+    });
+
+    animFrameId = requestAnimationFrame(animate);
+  }
+
+  function destroy() {
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    window.removeEventListener('resize', resize);
+  }
+
+  return { init, destroy };
+})();
+
+/**
+ * MINI OFFICE — Splash Controller v2
+ * Typed animation + particles
+ */
+
+const Splash = (() => {
+  const SPLASH_DURATION = 3400;
+
+  const phrases = [
+    'Fica em paz, não vou te hackear kkk',
+    'Tudo salvo só aqui no seu device.',
+    'Funciona 100% offline.',
+    'Zero servidores. Zero espionagem.',
+  ];
+
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let typingTimer = null;
+  let isDeleting = false;
+
+  function typeNext() {
+    const el = document.getElementById('typed-text');
+    if (!el) return;
+
+    const phrase = phrases[phraseIdx];
+
+    if (!isDeleting) {
+      charIdx++;
+      el.textContent = phrase.slice(0, charIdx);
+      if (charIdx === phrase.length) {
+        isDeleting = true;
+        typingTimer = setTimeout(typeNext, 1400);
+      } else {
+        typingTimer = setTimeout(typeNext, 40);
+      }
+    } else {
+      charIdx--;
+      el.textContent = phrase.slice(0, charIdx);
+      if (charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        typingTimer = setTimeout(typeNext, 200);
+      } else {
+        typingTimer = setTimeout(typeNext, 24);
+      }
+    }
+  }
+
+  function show() {
+    const splash = document.getElementById('splash');
+    if (!splash) return;
+
+    Particles.init();
+
+    // Start typing after initial fade-in
+    setTimeout(() => typeNext(), 900);
+
+    setTimeout(() => hide(), SPLASH_DURATION);
+  }
+
+  function hide() {
+    clearTimeout(typingTimer);
+    const splash = document.getElementById('splash');
+    if (!splash) return;
+
+    splash.classList.add('exiting');
+    setTimeout(() => {
+      splash.classList.add('hidden');
+      Particles.destroy();
+      Home.show();
+    }, 600);
+  }
+
+  return { show, hide };
+})();
+
+/**
+ * MINI OFFICE — Home Controller v2
+ */
+
+const Home = (() => {
+
+  async function show() {
+    const home = document.getElementById('home');
+    if (!home) return;
+    home.classList.remove('hidden');
+    await loadRecentFiles();
+    updateOfflineStatus();
+    window.addEventListener('online',  updateOfflineStatus);
+    window.addEventListener('offline', updateOfflineStatus);
+  }
+
+  function hide() {
+    const home = document.getElementById('home');
+    if (home) home.classList.add('hidden');
+  }
+
+  function updateOfflineStatus() {
+    const badge = document.getElementById('offline-badge');
+    const text  = document.getElementById('status-text');
+    if (!badge || !text) return;
+    if (navigator.onLine) {
+      text.textContent = 'Online';
+      badge.style.color = 'var(--green)';
+    } else {
+      text.textContent = 'Offline';
+      badge.style.color = 'var(--amber)';
+    }
+  }
+
+  async function loadRecentFiles() {
+    const container = document.getElementById('recent-files');
+    if (!container) return;
+
+    try {
+      const [docs, sheets] = await Promise.all([
+        Storage.listDocuments(),
+        Storage.listSheets()
+      ]);
+
+      const all = [
+        ...docs.map(d => ({ ...d, fileType: 'doc' })),
+        ...sheets.map(s => ({ ...s, fileType: 'sheet' }))
+      ].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+
+      if (all.length === 0) {
+        container.innerHTML = '<div class="no-files">Nenhum arquivo recente. Crie seu primeiro documento!</div>';
+        return;
+      }
+
+      container.innerHTML = all.slice(0, 8).map(item => {
+        const date = formatDate(item.updatedAt);
+        const icon = item.fileType === 'doc' ? '📄' : '📊';
+        const cls  = item.fileType === 'doc' ? 'docs' : 'sheets';
+        return `
+          <div class="recent-item" onclick="openRecent('${item.id}', '${item.fileType}')">
+            <div class="recent-item-icon ${cls}">${icon}</div>
+            <span class="recent-item-name">${escapeHTML(item.title)}</span>
+            <span class="recent-item-date">${date}</span>
+            <button class="recent-item-del" onclick="deleteRecent(event,'${item.id}','${item.fileType}')" title="Excluir">✕</button>
+          </div>
+        `;
+      }).join('');
+
+    } catch (err) {
+      console.error('[Home] loadRecentFiles error:', err);
+      container.innerHTML = '<div class="no-files">Erro ao carregar arquivos.</div>';
+    }
+  }
+
+  function formatDate(isoStr) {
+    try {
+      const d = new Date(isoStr);
+      const diffMs  = Date.now() - d;
+      const diffMin = Math.floor(diffMs / 60000);
+      const diffHr  = Math.floor(diffMs / 3600000);
+      const diffDay = Math.floor(diffMs / 86400000);
+
+      if (diffMin < 1)  return 'Agora';
+      if (diffMin < 60) return `${diffMin}min atrás`;
+      if (diffHr  < 24) return `${diffHr}h atrás`;
+      if (diffDay <  7) return `${diffDay}d atrás`;
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+    } catch { return ''; }
+  }
+
+  function escapeHTML(str) {
+    const d = document.createElement('div');
+    d.appendChild(document.createTextNode(str || ''));
+    return d.innerHTML;
+  }
+
+  return { show, hide, loadRecentFiles };
+})();
+
+// ── Global helpers ─────────────────────────────
+function openApp(type) {
+  Home.hide();
+  if (type === 'docs')   Docs.open();
+  if (type === 'sheets') Sheets.open();
+}
+
+function openRecent(id, type) {
+  Home.hide();
+  if (type === 'doc')   Docs.open(id);
+  if (type === 'sheet') Sheets.open(id);
+}
+
+async function deleteRecent(event, id, type) {
+  event.stopPropagation();
+  if (!confirm('Excluir este arquivo permanentemente?')) return;
+  try {
+    if (type === 'doc')   await Storage.deleteDocument(id);
+    if (type === 'sheet') await Storage.deleteSheet(id);
+    await Home.loadRecentFiles();
+    showToast('Arquivo excluído', 'success');
+  } catch (err) {
+    showToast('Erro ao excluir', 'error');
+  }
+}
+
+function goHome() {
+  const docsWindow   = document.getElementById('app-docs');
+  const sheetsWindow = document.getElementById('app-sheets');
+
+  let hasUnsaved = false;
+  if (docsWindow   && !docsWindow.classList.contains('hidden'))   hasUnsaved = Docs.hasUnsaved?.();
+  if (sheetsWindow && !sheetsWindow.classList.contains('hidden')) hasUnsaved = Sheets.hasUnsaved?.();
+
+  if (hasUnsaved) {
+    if (!confirm('Você possui alterações não salvas.\nDeseja sair mesmo assim?')) return;
+  }
+
+  docsWindow?.classList.add('hidden');
+  sheetsWindow?.classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+  Home.loadRecentFiles();
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.add('hidden');
+}
+
+/**
+ * MINI OFFICE — MINI DOCS v2.2
+ * Multi-page support, font size control, proper Quill config
+ */
+
+const Docs = (() => {
+  let quill = null;
+  let currentDocId = null;
+  let autosaveTimer = null;
+  let isDirty = false;
+  let isInitialized = false;
+  let pageObserver = null;
+
+  const DEFAULT_SIZE = '12pt';
+  const PAGE_HEIGHT_PX = 970; // A4 content area ~257mm at 96dpi
+
+  // ── Multi-page ────────────────────────────────
+  function updatePages() {
+    const editor = document.getElementById('quill-editor');
+    const container = document.getElementById('pages-container');
+    if (!editor || !container) return;
+
+    const contentHeight = editor.scrollHeight;
+    const pagesNeeded = Math.max(1, Math.ceil(contentHeight / PAGE_HEIGHT_PX));
+    const existing = container.querySelectorAll('.a4-page').length;
+
+    if (pagesNeeded > existing) {
+      for (let i = existing + 1; i <= pagesNeeded; i++) {
+        const page = document.createElement('div');
+        page.className = 'a4-page a4-page--ghost';
+        page.id = 'page-' + i;
+        page.setAttribute('data-page', i);
+        container.appendChild(page);
+      }
+    } else if (pagesNeeded < existing) {
+      container.querySelectorAll('.a4-page--ghost').forEach((p, idx) => {
+        if (idx >= pagesNeeded - 1) p.remove();
+      });
+    }
+
+    const page1 = document.getElementById('page-1');
+    if (page1) page1.style.height = Math.max(PAGE_HEIGHT_PX, contentHeight + 60) + 'px';
+
+    const badge = document.getElementById('page-count');
+    if (badge) badge.textContent = pagesNeeded + (pagesNeeded === 1 ? ' página' : ' páginas');
+  }
+
+  function startPageObserver() {
+    const editor = document.getElementById('quill-editor');
+    if (!editor || pageObserver) return;
+    pageObserver = new ResizeObserver(() => updatePages());
+    pageObserver.observe(editor);
+    updatePages();
+  }
+
+  // ── Initialize Quill ──────────────────────────
+  function initQuill() {
+    if (isInitialized) return;
+
+    // Register custom sizes here, after Quill CDN has loaded
+    const SizeStyle = Quill.import('attributors/style/size');
+    SizeStyle.whitelist = ['8pt','9pt','10pt','11pt','12pt','14pt','16pt','18pt','20pt','24pt','28pt','32pt','36pt','48pt','72pt'];
+    Quill.register(SizeStyle, true);
+
+    quill = new Quill('#quill-editor', {
+      theme: 'snow',
+      modules: {
+        toolbar: { container: '#quill-toolbar' },
+        history: { delay: 800, maxStack: 500, userOnly: true },
+      },
+      placeholder: 'Comece a digitar seu documento...',
+    });
+
+    quill.root.style.fontSize     = DEFAULT_SIZE;
+    quill.root.style.lineHeight   = '1.75';
+    quill.root.style.fontFamily   = 'Nunito, sans-serif';
+    quill.root.style.whiteSpace   = 'pre-wrap';
+    quill.root.style.wordBreak    = 'break-word';
+    quill.root.style.overflowWrap = 'break-word';
+
+    quill.on('text-change', () => {
+      markDirty();
+      scheduleAutosave();
+      updateSaveStatus('pending');
+      updatePages();
+    });
+
+    quill.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => {
+      delta.ops = delta.ops.map(op => {
+        if (op.attributes) {
+          delete op.attributes.script;
+          delete op.attributes.onclick;
+          delete op.attributes.onerror;
+        }
+        return op;
+      });
+      return delta;
+    });
+
+    quill.on('selection-change', (range) => {
+      if (!range) return;
+      updateSizeDisplay(quill.getFormat(range).size || DEFAULT_SIZE);
+    });
+
+    startPageObserver();
+    isInitialized = true;
+  }
+
+  // ── Font Size ─────────────────────────────────
+  const SIZES = ['8pt','9pt','10pt','11pt','12pt','14pt','16pt','18pt','20pt','24pt','28pt','32pt','36pt','48pt','72pt'];
+
+  function updateSizeDisplay(size) {
+    const el = document.getElementById('font-size-display');
+    if (el) el.textContent = (size || DEFAULT_SIZE).replace('pt', '');
+  }
+
+  window.changeFontSize = function(delta) {
+    if (!quill) return;
+    const range = quill.getSelection(true);
+    if (!range) return;
+    const cur = quill.getFormat(range).size || DEFAULT_SIZE;
+    const idx = SIZES.indexOf(cur);
+    const newIdx = Math.max(0, Math.min(SIZES.length - 1, (idx === -1 ? SIZES.indexOf(DEFAULT_SIZE) : idx) + delta));
+    quill.format('size', SIZES[newIdx], 'user');
+    updateSizeDisplay(SIZES[newIdx]);
+  };
+
+  // ── Open ──────────────────────────────────────
+  async function open(docId = null) {
+    const appWindow = document.getElementById('app-docs');
+    if (!appWindow) return;
+    appWindow.classList.remove('hidden');
+
+    requestAnimationFrame(() => initQuill());
+
+    setTimeout(async () => {
+      if (docId) {
+        await loadDoc(docId);
+      } else {
+        const lastId = await Storage.getSetting('lastDocId');
+        if (lastId) await loadDoc(lastId);
+        else newDoc();
+      }
+    }, 60);
+
+    setTimeout(() => {
+      const banner = document.getElementById('docs-security-banner');
+      if (banner) banner.style.display = 'none';
+    }, 5000);
+  }
+
+  // ── New ───────────────────────────────────────
+  function newDoc() {
+    if (isDirty && !confirm('Você tem alterações não salvas. Criar novo documento mesmo assim?')) return;
+    currentDocId = null;
+    isDirty = false;
+    if (quill) { quill.setText(''); quill.root.style.fontSize = DEFAULT_SIZE; }
+    // Reset to single page
+    const container = document.getElementById('pages-container');
+    if (container) {
+      container.querySelectorAll('.a4-page--ghost').forEach(p => p.remove());
+      const p1 = document.getElementById('page-1');
+      if (p1) p1.style.height = PAGE_HEIGHT_PX + 'px';
+    }
+    setTitle('Documento sem título');
+    updateSaveStatus('saved');
+    updateSizeDisplay(DEFAULT_SIZE);
+    const badge = document.getElementById('page-count');
+    if (badge) badge.textContent = '1 página';
+    setTimeout(() => quill?.focus(), 80);
+  }
+
+  // ── Load ──────────────────────────────────────
+  async function loadDoc(id) {
+    try {
+      const doc = await Storage.loadDocument(id);
+      if (!doc) { showToast('Documento não encontrado', 'error'); newDoc(); return; }
+      currentDocId = doc.id;
+      setTitle(doc.title);
+      if (quill) {
+        quill.root.innerHTML = sanitizeContent(doc.content);
+        quill.setSelection(quill.getLength(), 0);
+        setTimeout(() => updatePages(), 120);
+      }
+      isDirty = false;
+      updateSaveStatus('saved');
+      await Storage.setSetting('lastDocId', id);
+      showToast('Documento carregado', 'success');
+    } catch (err) {
+      console.error('[Docs] loadDoc:', err);
+      showToast('Erro ao carregar documento', 'error');
+    }
+  }
+
+  // ── Save ──────────────────────────────────────
+  async function save() {
+    if (!quill) return;
+    updateSaveStatus('saving');
+    try {
+      const doc = await Storage.saveDocument({
+        id: currentDocId, title: getTitle(),
+        content: quill.root.innerHTML,
+        createdAt: currentDocId ? undefined : new Date().toISOString()
+      });
+      currentDocId = doc.id;
+      isDirty = false;
+      updateSaveStatus('saved');
+      await Storage.setSetting('lastDocId', currentDocId);
+      showToast('Documento salvo!', 'success');
+    } catch (err) {
+      console.error('[Docs] save:', err);
+      updateSaveStatus('pending');
+      showToast('Erro ao salvar', 'error');
+    }
+  }
+
+  function scheduleAutosave() {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => { if (isDirty && quill) save(); }, 2500);
+  }
+
+  // ── Export PDF ────────────────────────────────
+  async function exportPDF() {
+    if (!quill) return;
+    showToast('Gerando PDF...', 'info');
+    try {
+      const { jsPDF } = window.jspdf;
+      const page1 = document.getElementById('page-1');
+      const canvas = await html2canvas(page1, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pW = pdf.internal.pageSize.getWidth();
+      const pH = pdf.internal.pageSize.getHeight();
+      const imgH = pW / (canvas.width / canvas.height);
+      let left = imgH, pos = 0;
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, pos, pW, imgH);
+      left -= pH;
+      while (left > 0) {
+        pos = left - imgH; pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, pos, pW, imgH);
+        left -= pH;
+      }
+      pdf.save((getTitle().replace(/[^a-z0-9\s]/gi, '_') || 'documento') + '.pdf');
+      showToast('PDF exportado!', 'success');
+    } catch (err) { console.error(err); showToast('Erro ao gerar PDF', 'error'); }
+  }
+
+  function exportTXT() {
+    if (!quill) return;
+    const blob = new Blob([quill.getText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = (getTitle() || 'documento') + '.txt';
+    a.click(); URL.revokeObjectURL(url);
+    showToast('TXT exportado!', 'success');
+  }
+
+  function doPrint() { window.print(); }
+
+  // ── Open Modal ────────────────────────────────
+  async function openModal() {
+    const modal = document.getElementById('modal-open');
+    const list  = document.getElementById('saved-docs-list');
+    if (!modal || !list) return;
+    try {
+      const docs = await Storage.listDocuments();
+      if (docs.length === 0) {
+        list.innerHTML = '<p style="color:var(--ink-muted);text-align:center;padding:1.5rem">Nenhum documento salvo.</p>';
+      } else {
+        list.innerHTML = docs.map(doc => {
+          const date = new Date(doc.updatedAt).toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' });
+          return `<div class="saved-doc-item" onclick="Docs.loadFromModal('${doc.id}')">
+            <span>📄</span>
+            <span class="saved-doc-name">${escapeHTML(doc.title)}</span>
+            <span class="saved-doc-date">${date}</span>
+          </div>`;
+        }).join('');
+      }
+    } catch {
+      list.innerHTML = '<p style="color:var(--ink-muted)">Erro ao carregar documentos.</p>';
+    }
+    modal.classList.remove('hidden');
+  }
+
+  async function loadFromModal(id) { closeModal('modal-open'); await loadDoc(id); }
+
+  async function openFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { showToast('Arquivo muito grande (máx 10MB)', 'error'); return; }
+    try {
+      const text = await file.text();
+      if (quill) {
+        if (file.name.endsWith('.html') || file.name.endsWith('.htm')) quill.root.innerHTML = sanitizeContent(text);
+        else quill.setText(text);
+        setTitle(file.name.replace(/\.[^.]+$/, ''));
+        currentDocId = null; markDirty();
+        setTimeout(() => updatePages(), 120);
+        showToast('Arquivo carregado', 'success');
+      }
+    } catch { showToast('Erro ao abrir arquivo', 'error'); }
+    event.target.value = '';
+  }
+
+  // ── Helpers ───────────────────────────────────
+  function markDirty() { isDirty = true; }
+  function hasUnsaved() { return isDirty; }
+
+  function setTitle(t) {
+    const i = document.getElementById('doc-title');
+    if (i) i.value = t || 'Documento sem título';
+  }
+
+  function getTitle() {
+    return (document.getElementById('doc-title')?.value || '').trim() || 'Documento sem título';
+  }
+
+  function updateSaveStatus(state) {
+    const dot  = document.querySelector('#save-status .status-dot');
+    const text = document.querySelector('#save-status .status-text');
+    if (!dot || !text) return;
+    dot.className = 'status-dot ' + state;
+    text.textContent = { saved: 'Salvo', pending: 'Não salvo', saving: 'Salvando...' }[state] || state;
+  }
+
+  function sanitizeContent(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    div.querySelectorAll('script,iframe,object,embed,form,style').forEach(el => el.remove());
+    div.querySelectorAll('*').forEach(el => {
+      [...el.attributes].forEach(attr => {
+        if (attr.name.startsWith('on') || (attr.name === 'href' && attr.value.startsWith('javascript:')))
+          el.removeAttribute(attr.name);
+      });
+    });
+    return div.innerHTML;
+  }
+
+  function escapeHTML(str) {
+    const d = document.createElement('div');
+    d.appendChild(document.createTextNode(str || ''));
+    return d.innerHTML;
+  }
+
+  // ── Keyboard Shortcuts ────────────────────────
+  function setupKeyboard() {
+    document.addEventListener('keydown', (e) => {
+      const w = document.getElementById('app-docs');
+      if (!w || w.classList.contains('hidden')) return;
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'p') { e.preventDefault(); doPrint(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'n') { e.preventDefault(); newDoc(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === ']') { e.preventDefault(); window.changeFontSize(1); }
+      if ((e.ctrlKey || e.metaKey) && e.key === '[') { e.preventDefault(); window.changeFontSize(-1); }
+    });
+  }
+
+  function setupUnloadWarning() {
+    window.addEventListener('beforeunload', (e) => { if (isDirty) { e.preventDefault(); e.returnValue = ''; } });
+  }
+
+  return {
+    open, newDoc, loadDoc, save, exportPDF, exportTXT,
+    print: doPrint, openModal, loadFromModal, openFile,
+    hasUnsaved, setupKeyboard, setupUnloadWarning
+  };
+})();
+
+// Global aliases
+function docsNew()       { Docs.newDoc(); }
+function docsSave()      { Docs.save(); }
+function docsExportPDF() { Docs.exportPDF(); }
+function docsExportTXT() { Docs.exportTXT(); }
+function docsPrint()     { Docs.print(); }
+function docsOpen()      { Docs.openModal(); }
+function docsOpenFile(e) { Docs.openFile(e); }
+
+/**
+ * MINI OFFICE — MINI SHEETS v2
+ * Fixed: cell selection, row highlighting, navigation, touch support
+ */
+
+const Sheets = (() => {
+  const ROWS = 50;
+  const COLS = 26;
+  const COL_LABELS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  let gridData = {};
+  let cellElements = {};
+  let tdElements = {};
+  let selectedCell = 'A1';
+  let currentSheetId = null;
+  let isDirty = false;
+  let autosaveTimer = null;
+  let isInitialized = false;
+
+  // ── Open ──────────────────────────────────────
+  async function open(sheetId = null) {
+    const appWindow = document.getElementById('app-sheets');
+    if (!appWindow) return;
+    appWindow.classList.remove('hidden');
+
+    if (!isInitialized) {
+      buildGrid();
+      setupFormulaBar();
+      setupKeyboard();
+      isInitialized = true;
+    }
+
+    if (sheetId) {
+      await loadSheet(sheetId);
+    } else {
+      const lastId = await Storage.getSetting('lastSheetId');
+      if (lastId) {
+        await loadSheet(lastId);
+      } else {
+        newSheet();
+      }
+    }
+
+    setTimeout(() => {
+      const banner = document.getElementById('sheets-security-banner');
+      if (banner) banner.style.display = 'none';
+    }, 5000);
+  }
+
+  // ── Build Grid ────────────────────────────────
+  function buildGrid() {
+    const container = document.getElementById('spreadsheet-container');
+    if (!container) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'grid-wrapper';
+
+    const table = document.createElement('table');
+    table.className = 'spreadsheet-grid';
+
+    // Header row
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    const cornerTh = document.createElement('th');
+    cornerTh.className = 'row-header';
+    headerRow.appendChild(cornerTh);
+
+    COL_LABELS.forEach(col => {
+      const th = document.createElement('th');
+      th.textContent = col;
+      th.dataset.col = col;
+      // Click col header to select whole column
+      th.addEventListener('click', () => selectColHeader(col));
+      headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    // Body rows
+    const tbody = document.createElement('tbody');
+    for (let r = 1; r <= ROWS; r++) {
+      const row = document.createElement('tr');
+
+      const rowHeader = document.createElement('td');
+      rowHeader.className = 'row-header';
+      rowHeader.textContent = r;
+      row.appendChild(rowHeader);
+
+      COL_LABELS.forEach(col => {
+        const td = document.createElement('td');
+        const cellId = col + r;
+        td.dataset.cell = cellId;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'cell-input';
+        input.dataset.cell = cellId;
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+
+        input.addEventListener('focus', () => onCellFocus(cellId, input));
+        input.addEventListener('blur',  () => onCellBlur(cellId, input));
+        input.addEventListener('input', () => onCellInput(cellId, input));
+        input.addEventListener('keydown', (e) => onCellKeydown(e, cellId));
+        // Touch: single tap focuses
+        td.addEventListener('click', () => {
+          if (document.activeElement !== input) input.focus();
+        });
+
+        td.appendChild(input);
+        row.appendChild(td);
+
+        cellElements[cellId] = input;
+        tdElements[cellId] = td;
+      });
+
+      tbody.appendChild(row);
+    }
+
+    table.appendChild(tbody);
+    wrapper.appendChild(table);
+    container.innerHTML = '';
+    container.appendChild(wrapper);
+  }
+
+  function selectColHeader(col) {
+    const firstCell = col + '1';
+    cellElements[firstCell]?.focus();
+  }
+
+  // ── Cell Events ───────────────────────────────
+  function onCellFocus(cellId, input) {
+    selectedCell = cellId;
+    setActiveCell(cellId);
+    updateFormulaBar(cellId);
+    input.value = gridData[cellId] || '';
+    // Select text so user can type over immediately
+    input.select();
+  }
+
+  function onCellBlur(cellId, input) {
+    const raw = input.value;
+    if (raw !== (gridData[cellId] || '')) {
+      gridData[cellId] = raw;
+      markDirty();
+    }
+    renderCell(cellId);
+  }
+
+  function onCellInput(cellId, input) {
+    updateFormulaBarText(input.value);
+  }
+
+  function onCellKeydown(e, cellId) {
+    const [col, row] = parseCell(cellId);
+    const colIdx = COL_LABELS.indexOf(col);
+    const rowNum = parseInt(row);
+
+    let nextCell = null;
+    let shouldSave = false;
+
+    switch (e.key) {
+      case 'Enter':
+        e.preventDefault();
+        shouldSave = true;
+        if (e.shiftKey) {
+          if (rowNum > 1) nextCell = COL_LABELS[colIdx] + (rowNum - 1);
+        } else {
+          if (rowNum < ROWS) nextCell = COL_LABELS[colIdx] + (rowNum + 1);
+        }
+        break;
+
+      case 'Tab':
+        e.preventDefault();
+        shouldSave = true;
+        if (e.shiftKey) {
+          if (colIdx > 0) nextCell = COL_LABELS[colIdx - 1] + rowNum;
+        } else {
+          if (colIdx < COLS - 1) nextCell = COL_LABELS[colIdx + 1] + rowNum;
+        }
+        break;
+
+      case 'ArrowUp':
+        if (e.target.selectionStart === 0 || e.target.value === '') {
+          e.preventDefault();
+          shouldSave = true;
+          if (rowNum > 1) nextCell = COL_LABELS[colIdx] + (rowNum - 1);
+        }
+        break;
+
+      case 'ArrowDown':
+        if (e.target.selectionEnd === e.target.value.length || e.target.value === '') {
+          e.preventDefault();
+          shouldSave = true;
+          if (rowNum < ROWS) nextCell = COL_LABELS[colIdx] + (rowNum + 1);
+        }
+        break;
+
+      case 'ArrowLeft':
+        if (e.target.selectionStart === 0) {
+          e.preventDefault();
+          shouldSave = true;
+          if (colIdx > 0) nextCell = COL_LABELS[colIdx - 1] + rowNum;
+        }
+        break;
+
+      case 'ArrowRight':
+        if (e.target.selectionEnd === e.target.value.length) {
+          e.preventDefault();
+          shouldSave = true;
+          if (colIdx < COLS - 1) nextCell = COL_LABELS[colIdx + 1] + rowNum;
+        }
+        break;
+
+      case 'Escape':
+        e.target.value = gridData[cellId] || '';
+        renderCell(cellId);
+        e.target.blur();
+        return;
+
+      case 'Delete':
+      case 'Backspace':
+        // If cell is not being edited (via click), clear it
+        if (document.activeElement !== e.target) {
+          e.preventDefault();
+          gridData[cellId] = '';
+          e.target.value = '';
+          markDirty();
+        }
+        break;
+    }
+
+    if (shouldSave) {
+      const raw = cellElements[cellId]?.value || '';
+      gridData[cellId] = raw;
+      renderCell(cellId);
+    }
+
+    if (nextCell) {
+      // Use requestAnimationFrame to ensure blur completes first
+      requestAnimationFrame(() => {
+        cellElements[nextCell]?.focus();
+      });
+    }
+  }
+
+  // ── Cell Rendering ─────────────────────────────
+  function renderCell(cellId) {
+    const input = cellElements[cellId];
+    if (!input) return;
+    const raw = gridData[cellId] || '';
+    if (document.activeElement !== input) {
+      const computed = evaluateCell(raw);
+      input.value = (computed !== null && computed !== undefined) ? String(computed) : raw;
+    }
+  }
+
+  function renderAll() {
+    Object.keys(cellElements).forEach(cellId => renderCell(cellId));
+  }
+
+  // ── Formula Engine ─────────────────────────────
+  function evaluateCell(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    if (!raw.startsWith('=')) return null;
+
+    try {
+      const formula = raw.substring(1).trim().toUpperCase();
+
+      // Function with range: SOMA(A1:B5), SUM(A1:A10), etc.
+      const funcRange = formula.match(/^([A-ZÁÉÍÓÚ]+)\(([A-Z]+\d+):([A-Z]+\d+)\)$/);
+      if (funcRange) {
+        const fn = funcRange[1];
+        const values = getRangeValues(funcRange[2], funcRange[3]);
+        const result = applyFunction(fn, values);
+        if (typeof result === 'number') {
+          return +parseFloat(result.toFixed(10)).toPrecision(12).replace(/\.?0+$/, '');
+        }
+        return result;
+      }
+
+      // Cell reference: =A1, =B3
+      const cellRef = formula.match(/^([A-Z]+\d+)$/);
+      if (cellRef) {
+        const refRaw = gridData[cellRef[1]] || '';
+        if (!refRaw) return 0;
+        if (refRaw.startsWith('=')) return evaluateCell(refRaw);
+        const num = parseFloat(refRaw);
+        return isNaN(num) ? refRaw : num;
+      }
+
+      // Replace cell references in expression: =A1+B1*2
+      let expr = formula.replace(/([A-Z]+\d+)/g, (match) => {
+        const raw = gridData[match] || '0';
+        if (raw.startsWith('=')) {
+          const val = evaluateCell(raw);
+          return (val !== null && !isNaN(val)) ? String(val) : '0';
+        }
+        const num = parseFloat(raw);
+        return isNaN(num) ? '0' : String(num);
+      });
+
+      // Only safe characters
+      if (/^[\d\s+\-*/().%,]+$/.test(expr)) {
+        // Replace commas with dots for decimal
+        expr = expr.replace(/,/g, '.');
+        // eslint-disable-next-line no-new-func
+        const result = Function('"use strict"; return (' + expr + ')')();
+        if (typeof result !== 'number' || isNaN(result) || !isFinite(result)) return '#ERRO!';
+        return +parseFloat(result.toFixed(10)).toPrecision(12).replace(/\.?0+$/, '');
+      }
+
+      return '#ERRO!';
+    } catch {
+      return '#ERRO!';
+    }
+  }
+
+  function getRangeValues(startCell, endCell) {
+    const [startCol, startRow] = parseCell(startCell.toUpperCase());
+    const [endCol, endRow]     = parseCell(endCell.toUpperCase());
+    const si = COL_LABELS.indexOf(startCol);
+    const ei = COL_LABELS.indexOf(endCol);
+    const values = [];
+
+    for (let ci = Math.min(si, ei); ci <= Math.max(si, ei); ci++) {
+      for (let ri = Math.min(parseInt(startRow), parseInt(endRow));
+               ri <= Math.max(parseInt(startRow), parseInt(endRow)); ri++) {
+        const cellId = COL_LABELS[ci] + ri;
+        const raw = gridData[cellId] || '';
+        const val = raw.startsWith('=') ? evaluateCell(raw) : parseFloat(raw.replace(',', '.'));
+        if (val !== null && val !== '' && !isNaN(Number(val))) values.push(Number(val));
+      }
+    }
+    return values;
+  }
+
+  function applyFunction(fn, values) {
+    if (values.length === 0) return 0;
+    switch (fn) {
+      case 'SOMA': case 'SUM':
+        return values.reduce((a, b) => a + b, 0);
+      case 'MÉDIA': case 'MEDIA': case 'AVERAGE':
+        return values.reduce((a, b) => a + b, 0) / values.length;
+      case 'MAX': case 'MÁXIMO': case 'MAXIMO':
+        return Math.max(...values);
+      case 'MIN': case 'MÍNIMO': case 'MINIMO':
+        return Math.min(...values);
+      case 'CONT': case 'COUNT': case 'CONTAR':
+        return values.length;
+      case 'MULT': case 'PRODUCT':
+        return values.reduce((a, b) => a * b, 1);
+      default:
+        return '#ERRO!';
+    }
+  }
+
+  function parseCell(cellId) {
+    const match = String(cellId).match(/^([A-Z]+)(\d+)$/);
+    return match ? [match[1], match[2]] : ['A', '1'];
+  }
+
+  // ── Formula Bar ────────────────────────────────
+  function setupFormulaBar() {
+    const formulaInput = document.getElementById('formula-input');
+    if (!formulaInput) return;
+
+    formulaInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        gridData[selectedCell] = formulaInput.value;
+        renderCell(selectedCell);
+        markDirty();
+        cellElements[selectedCell]?.focus();
+      }
+      if (e.key === 'Escape') {
+        updateFormulaBarText(gridData[selectedCell] || '');
+        cellElements[selectedCell]?.focus();
+      }
+    });
+
+    formulaInput.addEventListener('blur', () => {
+      if (formulaInput.value !== (gridData[selectedCell] || '')) {
+        gridData[selectedCell] = formulaInput.value;
+        renderCell(selectedCell);
+        markDirty();
+      }
+    });
+  }
+
+  function updateFormulaBar(cellId) {
+    const ref = document.getElementById('cell-ref');
+    if (ref) ref.textContent = cellId;
+    const formulaInput = document.getElementById('formula-input');
+    if (formulaInput) formulaInput.value = gridData[cellId] || '';
+  }
+
+  function updateFormulaBarText(text) {
+    const formulaInput = document.getElementById('formula-input');
+    if (formulaInput && document.activeElement !== formulaInput) {
+      formulaInput.value = text;
+    }
+  }
+
+  // ── Cell Highlighting ──────────────────────────
+  function setActiveCell(cellId) {
+    // Clear previous
+    document.querySelectorAll('.spreadsheet-grid td.active-cell, .spreadsheet-grid td.selected')
+      .forEach(td => { td.classList.remove('active-cell'); td.classList.remove('selected'); });
+
+    const td = tdElements[cellId];
+    if (td) {
+      td.classList.add('active-cell');
+      // Ensure visible
+      const input = cellElements[cellId];
+      if (input) {
+        const rect = input.getBoundingClientRect();
+        const canvas = document.getElementById('sheets-canvas');
+        if (canvas && (rect.bottom > canvas.getBoundingClientRect().bottom ||
+                       rect.top < canvas.getBoundingClientRect().top)) {
+          input.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      }
+    }
+  }
+
+  // ── New Sheet ──────────────────────────────────
+  function newSheet() {
+    if (isDirty) {
+      if (!confirm('Você tem alterações não salvas. Criar nova planilha mesmo assim?')) return;
+    }
+    gridData = {};
+    currentSheetId = null;
+    isDirty = false;
+    setTitle('Planilha sem título');
+    renderAll();
+    updateSaveStatus('saved');
+    selectedCell = 'A1';
+    requestAnimationFrame(() => cellElements['A1']?.focus());
+  }
+
+  // ── Save / Load ────────────────────────────────
+  async function save() {
+    updateSaveStatus('saving');
+    try {
+      const record = await Storage.saveSheet({
+        id: currentSheetId,
+        title: getTitle(),
+        data: gridData
+      });
+      currentSheetId = record.id;
+      isDirty = false;
+      updateSaveStatus('saved');
+      await Storage.setSetting('lastSheetId', currentSheetId);
+      showToast('Planilha salva!', 'success');
+    } catch (err) {
+      console.error('[Sheets] save error:', err);
+      updateSaveStatus('pending');
+      showToast('Erro ao salvar', 'error');
+    }
+  }
+
+  async function loadSheet(id) {
+    try {
+      const record = await Storage.loadSheet(id);
+      if (!record) {
+        showToast('Planilha não encontrada', 'error');
+        newSheet();
+        return;
+      }
+      currentSheetId = record.id;
+      setTitle(record.title);
+      gridData = record.data || {};
+      renderAll();
+      isDirty = false;
+      updateSaveStatus('saved');
+      await Storage.setSetting('lastSheetId', id);
+      showToast('Planilha carregada', 'success');
+    } catch (err) {
+      console.error('[Sheets] loadSheet error:', err);
+      showToast('Erro ao carregar planilha', 'error');
+    }
+  }
+
+  // ── Export CSV ─────────────────────────────────
+  function exportCSV() {
+    const rows = [];
+    for (let r = 1; r <= ROWS; r++) {
+      const row = COL_LABELS.map(col => {
+        const cellId = col + r;
+        const raw = gridData[cellId] || '';
+        const val = raw.startsWith('=') ? evaluateCell(raw) : raw;
+        const str = String(val ?? '');
+        return str.includes(',') || str.includes('"') || str.includes('\n')
+          ? '"' + str.replace(/"/g, '""') + '"' : str;
+      });
+      while (row.length > 0 && row[row.length - 1] === '') row.pop();
+      rows.push(row.join(','));
+    }
+    while (rows.length > 0 && rows[rows.length - 1] === '') rows.pop();
+
+    const csv = '\uFEFF' + rows.join('\n'); // BOM for Excel UTF-8
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = (getTitle() || 'planilha') + '.csv';
+    a.click(); URL.revokeObjectURL(url);
+    showToast('CSV exportado!', 'success');
+  }
+
+  // ── Export PDF ─────────────────────────────────
+  async function exportPDF() {
+    showToast('Gerando PDF...', 'info');
+    try {
+      const { jsPDF } = window.jspdf;
+      const container = document.getElementById('spreadsheet-container');
+      const canvas = await html2canvas(container, { scale: 1.5, backgroundColor: '#ffffff', logging: false });
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const pdfW = pdf.internal.pageSize.getWidth();
+      const pdfH = pdf.internal.pageSize.getHeight();
+      const ratio = canvas.width / canvas.height;
+      const imgH = pdfW / ratio;
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, pdfW, Math.min(imgH, pdfH));
+      pdf.save((getTitle() || 'planilha') + '.pdf');
+      showToast('PDF exportado!', 'success');
+    } catch (err) {
+      console.error('[Sheets] exportPDF:', err);
+      showToast('Erro ao gerar PDF', 'error');
+    }
+  }
+
+  function print() { window.print(); }
+
+  // ── Autosave ───────────────────────────────────
+  function scheduleAutosave() {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => { if (isDirty) save(); }, 3000);
+  }
+
+  function markDirty() {
+    isDirty = true;
+    updateSaveStatus('pending');
+    scheduleAutosave();
+  }
+
+  function hasUnsaved() { return isDirty; }
+
+  // ── Helpers ────────────────────────────────────
+  function setTitle(t) {
+    const input = document.getElementById('sheet-title');
+    if (input) input.value = t || 'Planilha sem título';
+  }
+
+  function getTitle() {
+    const input = document.getElementById('sheet-title');
+    return (input?.value || '').trim() || 'Planilha sem título';
+  }
+
+  function updateSaveStatus(state) {
+    const dot  = document.querySelector('#sheet-save-status .status-dot');
+    const text = document.querySelector('#sheet-save-status .status-text');
+    if (!dot || !text) return;
+    dot.className = 'status-dot ' + state;
+    text.textContent = { saved: 'Salvo', pending: 'Não salvo', saving: 'Salvando...' }[state] || state;
+  }
+
+  // ── Keyboard shortcuts ─────────────────────────
+  function setupKeyboard() {
+    document.addEventListener('keydown', (e) => {
+      const w = document.getElementById('app-sheets');
+      if (!w || w.classList.contains('hidden')) return;
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'p') { e.preventDefault(); print(); }
+    });
+
+    const titleInput = document.getElementById('sheet-title');
+    if (titleInput) titleInput.addEventListener('input', () => markDirty());
+  }
+
+  return {
+    open, newSheet, save, loadSheet, exportCSV, exportPDF, print, hasUnsaved
+  };
+})();
+
+// Global aliases
+function sheetsNew()       { Sheets.newSheet(); }
+function sheetsSave()      { Sheets.save(); }
+function sheetsExportCSV() { Sheets.exportCSV(); }
+function sheetsExportPDF() { Sheets.exportPDF(); }
+function sheetsPrint()     { Sheets.print(); }
+
+/**
+ * MINI OFFICE — App Controller v2
+ */
+
+// ── Toast Notifications ─────────────────────────
+function showToast(message, type = 'default', duration = 3000) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+
+  const icons = { success: '✓', error: '✕', info: 'ℹ', default: '·' };
+  toast.innerHTML = `<span>${icons[type] || '·'}</span><span>${message}</span>`;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('exit');
+    setTimeout(() => toast.remove(), 350);
+  }, duration);
+}
+
+// ── PWA / Service Worker ───────────────────────
+function registerServiceWorker() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  }
+}
+
+// ── Font Size Control for Docs ─────────────────
+let currentFontSize = 11; // pt
+
+function changeFontSize(delta) {
+  const docsWindow = document.getElementById('app-docs');
+  if (!docsWindow || docsWindow.classList.contains('hidden')) return;
+
+  currentFontSize = Math.max(7, Math.min(36, currentFontSize + delta));
+  const el = document.getElementById('quill-editor');
+  if (el) el.style.fontSize = currentFontSize + 'pt';
+  const display = document.getElementById('font-size-display');
+  if (display) display.textContent = currentFontSize;
+}
+
+// ── Startup ─────────────────────────────────────
+async function init() {
+  try {
+    await Storage.init();
+    registerServiceWorker();
+    Docs.setupKeyboard();
+    Docs.setupUnloadWarning();
+    Splash.show();
+    console.log('[App] MINI OFFICE v2 initialized ✓');
+  } catch (err) {
+    console.error('[App] Init error:', err);
+    document.getElementById('splash')?.classList.add('hidden');
+    Home.show();
+  }
+}
+
+// Wait for all CDN scripts (Quill, jsPDF, html2canvas) to be ready
+window.addEventListener('load', function() {
+  init();
+});
+
+  </script>
+</body>
+</html>
